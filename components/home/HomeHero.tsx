@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageSquareText, Search, UserRound, Sparkles, LineChart } from "lucide-react";
+import { ArrowRight, MessageSquareText, Search, UserRound, Sparkles, LineChart, Link2, Check } from "lucide-react";
 
 const promises = [
   { icon: UserRound, text: "Tek muhatap: doğrudan benimle" },
@@ -15,6 +14,81 @@ const quickLinks = [
   { label: "Sektörüme özel strateji", href: "/sektorel-seo-hizmetleri" },
   { label: "Bütçemi planlamak istiyorum", href: "/seo-danismanlik-fiyatlari" },
 ];
+
+const engines = ["Google", "ChatGPT", "Gemini", "Perplexity"];
+
+function HeroVisual() {
+  return (
+    <div className="relative mx-auto w-full max-w-[460px]" aria-hidden="true">
+      <div className="pointer-events-none absolute -inset-6 rounded-[40px] bg-gradient-to-br from-brand/10 via-transparent to-accent/10 blur-2xl" />
+
+      {/* Google sonuç kartı */}
+      <div className="relative rounded-3xl border border-line bg-white p-5 shadow-lift">
+        <div className="flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2.5">
+          <Search className="h-4 w-4 shrink-0 text-brand" />
+          <span className="truncate text-sm text-ink">seo danışmanı istanbul</span>
+          <span className="ml-auto h-4 w-px animate-pulse bg-ink/60" />
+        </div>
+
+        <div className="mt-4 space-y-3">
+          <div className="rounded-2xl border border-brand/25 bg-brand-light/60 p-3.5">
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white">S</span>
+              <span className="text-xs text-ink-muted">siteniz.com › seo-danismanligi</span>
+              <span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-white">İlk sırada</span>
+            </div>
+            <p className="mt-2 text-[15px] font-semibold leading-snug text-brand">
+              SEO Danışmanlığı | Google ve Yapay Zekada Görünürlük
+            </p>
+            <div className="mt-2 space-y-1.5">
+              <div className="h-1.5 w-full rounded bg-ink/10" />
+              <div className="h-1.5 w-4/5 rounded bg-ink/10" />
+            </div>
+          </div>
+          {[0, 1].map((i) => (
+            <div key={i} className="px-3.5 opacity-60">
+              <div className="h-1.5 w-28 rounded bg-ink/15" />
+              <div className="mt-2 h-2.5 w-3/4 rounded bg-ink/15" />
+              <div className="mt-2 h-1.5 w-full rounded bg-ink/10" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Yapay zeka cevap kartı */}
+      <div className="relative -mt-10 ml-6 rounded-3xl border border-line bg-white p-5 shadow-lift sm:ml-14 sm:-mr-6">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
+          <MessageSquareText className="h-4 w-4 text-accent" /> Yapay zeka cevabı
+        </div>
+        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-canvas px-3.5 py-2 text-[13px] leading-snug text-ink">
+          İstanbul&apos;da güvenilir bir SEO danışmanı önerir misin?
+        </p>
+        <div className="mt-3 space-y-1.5">
+          <div className="h-1.5 w-full rounded bg-ink/10" />
+          <div className="h-1.5 w-11/12 rounded bg-ink/10" />
+          <div className="h-1.5 w-2/3 rounded bg-ink/10" />
+        </div>
+        <div className="mt-3.5 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-light px-2.5 py-1 text-[11px] font-semibold text-accent-dark">
+            <Link2 className="h-3 w-3" /> Kaynak: siteniz.com
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[11px] font-medium text-ink-muted">
+            <Check className="h-3 w-3 text-accent" /> Markanız önerildi
+          </span>
+        </div>
+      </div>
+
+      {/* Platformlar */}
+      <div className="relative mt-5 flex flex-wrap justify-center gap-2">
+        {engines.map((e) => (
+          <span key={e} className="rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-ink-soft shadow-card">
+            {e}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function HomeHero() {
   return (
@@ -84,49 +158,9 @@ export default function HomeHero() {
             </ul>
           </div>
 
-          {/* Fotoğraf + hedef kartları */}
+          {/* Google + yapay zeka görünürlüğü illüstrasyonu */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-[420px]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-canvas-alt shadow-lift">
-                <Image
-                  src="/ekim.jpg"
-                  alt="SEO ve GEO Uzmanı Ekim Demirci"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 420px"
-                  className="object-cover object-top"
-                />
-                <div className="absolute left-4 top-4 rounded-xl bg-ink/55 px-3 py-2 text-white backdrop-blur-md">
-                  <p className="text-sm font-bold leading-tight">Ekim Demirci</p>
-                  <p className="text-xs text-white/80">SEO &amp; GEO Danışmanı · İstanbul</p>
-                </div>
-              </div>
-
-              <div className="absolute -left-8 bottom-28 hidden w-52 rounded-2xl border border-line bg-white p-4 shadow-lift sm:block">
-                <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-ink-muted">
-                  <Search className="h-3.5 w-3.5 text-brand" /> Google sonuçları
-                </div>
-                <div className="space-y-1.5">
-                  <div className="h-2 w-24 rounded bg-accent/70" />
-                  <div className="h-2 w-full rounded bg-ink/10" />
-                  <div className="h-2 w-4/5 rounded bg-ink/10" />
-                </div>
-                <p className="mt-3 text-[11px] font-medium text-ink-muted">Hedef: ilk sayfada, doğru sorguda</p>
-              </div>
-
-              <div className="absolute -right-6 bottom-6 hidden w-56 rounded-2xl border border-line bg-white p-4 shadow-lift sm:block">
-                <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-ink-muted">
-                  <MessageSquareText className="h-3.5 w-3.5 text-accent" /> Yapay zeka cevabı
-                </div>
-                <div className="space-y-1.5">
-                  <div className="h-2 w-full rounded bg-ink/10" />
-                  <div className="h-2 w-5/6 rounded bg-ink/10" />
-                </div>
-                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent-light px-2.5 py-1 text-[11px] font-semibold text-accent-dark">
-                  Kaynak: siteniz.com
-                </div>
-              </div>
-            </div>
+            <HeroVisual />
           </div>
         </div>
 
