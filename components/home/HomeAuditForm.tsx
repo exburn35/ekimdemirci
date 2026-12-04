@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Globe, Mail, Target, CheckCircle2, Clock } from "lucide-react";
 
 export default function HomeAuditForm() {
   const [formData, setFormData] = useState({
@@ -58,117 +57,105 @@ export default function HomeAuditForm() {
   ];
 
   return (
-    <section id="analiz" className="scroll-mt-24 bg-night py-12 md:py-16">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="lg:col-span-6">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-light/80">Ücretsiz ön analiz</p>
-          <h2 className="text-3xl font-bold leading-[1.22] tracking-tight text-white sm:text-4xl lg:text-[44px]">
-            Sitenizin bugün nerede durduğunu birlikte görelim.
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/70">
-            Adresinizi bırakın; sitenizin teknik sağlığına, içerik fırsatlarına ve yapay zeka asistanlarında markanızın
-            nasıl anıldığına bakayım. Bulguları satış konuşması olmadan, açık bir dille iletirim.
-          </p>
-          <ul className="mt-8 space-y-3">
-            {["Teknik sağlık ve indeksleme kontrolü", "En hızlı kazanılabilecek içerik fırsatları", "ChatGPT, Gemini ve Perplexity'de marka durumu"].map((item) => (
-              <li key={item} className="flex items-center gap-3 text-white/85">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm text-white/80">
-            <Clock className="h-4 w-4" /> 48 saat içinde e-postanıza iletilir
-          </p>
-        </div>
-
-        <div className="lg:col-span-6">
-          <form onSubmit={handleSubmit} className="space-y-5 rounded-3xl bg-white p-6 shadow-lift sm:p-9">
-            <div>
-              <label htmlFor="audit-website" className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
-                <Globe className="h-4 w-4 text-brand" /> Web sitenizin adresi
-              </label>
-              <input
-                type="text"
-                id="audit-website"
-                name="website"
-                required
-                value={formData.website}
-                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                placeholder="ornek.com"
-                className="w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder-ink-faint transition-all focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="audit-email" className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
-                <Mail className="h-4 w-4 text-brand" /> E-posta adresiniz
-              </label>
-              <input
-                type="email"
-                id="audit-email"
-                name="email"
-                required
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="adiniz@sirketiniz.com"
-                className="w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder-ink-faint transition-all focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10"
-              />
-            </div>
-
-            <fieldset>
-              <legend className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
-                <Target className="h-4 w-4 text-brand" /> En çok neyi merak ediyorsunuz?
-              </legend>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                {targets.map((opt) => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    aria-pressed={formData.target === opt.value}
-                    onClick={() => setFormData({ ...formData, target: opt.value })}
-                    className={`rounded-xl border px-3 py-3 text-center text-sm font-medium transition-all ${
-                      formData.target === opt.value
-                        ? "border-brand bg-brand-light text-brand"
-                        : "border-line bg-white text-ink-soft hover:border-line-strong"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            {status === "success" && (
-              <div className="flex items-center gap-2 rounded-xl border border-accent/20 bg-accent-light p-4 text-sm text-accent-dark">
-                <CheckCircle2 className="h-5 w-5 shrink-0" />
-                <span>Talebiniz bana ulaştı. Ön analizinizi 48 saat içinde e-posta adresinize göndereceğim.</span>
-              </div>
-            )}
-
-            {status === "error" && (
-              <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{errorMessage}</div>
-            )}
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand py-4 text-base font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-50"
-            >
-              {isSubmitting ? (
-                <span>Gönderiliyor...</span>
-              ) : (
-                <>
-                  <span>Ücretsiz ön analizimi iste</span>
-                  <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </>
-              )}
-            </button>
-            <p className="text-center text-xs text-ink-faint">
-              Bilgileriniz yalnızca bu talep için kullanılır.{" "}
-              <a href="/gizlilik-politikasi" className="underline underline-offset-2 hover:text-ink-muted">Gizlilik politikası</a>
+    <section id="analiz" className="scroll-mt-24 bg-ed-paper-2 py-14 md:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="ed-rule-heavy grid grid-cols-1 gap-12 pt-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="ed-display text-[2.5rem] text-ed-ink sm:text-[3.25rem] lg:text-[4rem]">
+              Sitenizin bugün nerede durduğunu birlikte görelim.
+            </h2>
+            <p className="mt-5 text-xl leading-relaxed text-ed-ink-2">
+              Adresinizi bırakın; sitenizin teknik sağlığına, içerik fırsatlarına ve yapay zeka asistanlarında markanızın
+              nasıl anıldığına bakayım. Bulguları satış konuşması olmadan, açık bir dille iletirim.
             </p>
-          </form>
+            <ul className="ed-hair mt-8 border-t">
+              {["Teknik sağlık ve indeksleme kontrolü", "En hızlı kazanılabilecek içerik fırsatları", "ChatGPT, Gemini ve Perplexity'de marka durumu"].map((item) => (
+                <li key={item} className="ed-hair border-b py-3 text-lg text-ed-ink">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="ed-label mt-6 text-base text-ed-muted">Ön analiz 48 saat içinde e-postanıza iletilir.</p>
+          </div>
+
+          <div className="lg:col-span-6">
+            <form onSubmit={handleSubmit} className="space-y-6 bg-ed-paper p-6 sm:p-9">
+              <div>
+                <label htmlFor="audit-website" className="ed-label mb-2 block text-base text-ed-ink">
+                  Web sitenizin adresi
+                </label>
+                <input
+                  type="text"
+                  id="audit-website"
+                  name="website"
+                  required
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  placeholder="ornek.com"
+                  className="ed-input"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="audit-email" className="ed-label mb-2 block text-base text-ed-ink">
+                  E-posta adresiniz
+                </label>
+                <input
+                  type="email"
+                  id="audit-email"
+                  name="email"
+                  required
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="adiniz@sirketiniz.com"
+                  className="ed-input"
+                />
+              </div>
+
+              <fieldset>
+                <legend className="ed-label mb-2 block text-base text-ed-ink">En çok neyi merak ediyorsunuz?</legend>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {targets.map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      aria-pressed={formData.target === opt.value}
+                      onClick={() => setFormData({ ...formData, target: opt.value })}
+                      className={`ed-label min-h-[48px] border px-3 text-center text-[15px] transition-colors ${
+                        formData.target === opt.value
+                          ? "border-ed-ink bg-ed-ink text-ed-accent-ink"
+                          : "border-ed-rule-2 bg-ed-paper text-ed-ink hover:border-ed-ink"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              {status === "success" && (
+                <p role="status" className="border-l-4 border-ed-accent bg-ed-paper-2 p-4 text-base text-ed-ink">
+                  Talebiniz bana ulaştı. Ön analizinizi 48 saat içinde e-posta adresinize göndereceğim.
+                </p>
+              )}
+
+              {status === "error" && (
+                <p role="alert" className="border-l-4 border-red-700 bg-red-50 p-4 text-base text-red-800">
+                  {errorMessage}
+                </p>
+              )}
+
+              <button type="submit" disabled={isSubmitting} className="ed-btn w-full">
+                {isSubmitting ? "Gönderiliyor..." : "Ücretsiz ön analizimi iste"}
+              </button>
+              <p className="text-sm text-ed-muted">
+                Bilgileriniz yalnızca bu talep için kullanılır.{" "}
+                <a href="/gizlilik-politikasi" className="ed-link">
+                  Gizlilik politikası
+                </a>
+              </p>
+            </form>
+          </div>
         </div>
       </div>
     </section>

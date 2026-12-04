@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 const faqs = [
@@ -49,35 +48,32 @@ export default function HomeFaq() {
   };
 
   return (
-    <section id="sss" className="bg-white py-12 md:py-16">
+    <section id="sss" className="py-14 md:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="lg:col-span-4">
-          <SectionHeading
-            eyebrow="Sıkça sorulanlar"
-            title="Aklınızdaki soruların kısa cevapları"
-            intro="Burada cevabını bulamadığınız bir soru varsa doğrudan bana yazabilirsiniz; en kısa sürede kendim dönüş yapıyorum."
-          />
-          <div className="-mt-4 flex flex-wrap gap-3">
-            <Link href="/sikca-sorulan-sorular" className="text-sm font-semibold text-brand hover:text-brand-dark">
-              Tüm sorular →
-            </Link>
-            <Link href="/iletisim" className="text-sm font-semibold text-ink-soft hover:text-ink">
-              Bana yazın →
-            </Link>
-          </div>
-        </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          title="Aklınızdaki soruların kısa cevapları"
+          intro="Burada cevabını bulamadığınız bir soru varsa doğrudan bana yazabilirsiniz; en kısa sürede kendim dönüş yapıyorum."
+        />
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base">
+          <Link href="/sikca-sorulan-sorular" className="ed-link ed-label text-ed-ink">
+            Tüm sorular
+          </Link>
+          <Link href="/iletisim" className="ed-link ed-label text-ed-ink">
+            Bana yazın
+          </Link>
+        </p>
 
-        <div className="divide-y divide-line rounded-3xl border border-line bg-canvas lg:col-span-8">
+        <div className="mt-10">
           {faqs.map((faq, i) => (
-            <details key={faq.q} className="group px-6 py-5 md:px-8" open={i === 0}>
+            <details key={faq.q} className="group ed-hair border-t py-5 last:border-b" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-base font-semibold text-ink md:text-lg">{faq.q}</h3>
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink-muted transition-transform group-open:rotate-45 group-open:text-brand">
-                  <Plus className="h-4 w-4" />
+                <h3 className="ed-display text-[1.5rem] text-ed-ink md:text-[1.75rem]">{faq.q}</h3>
+                <span aria-hidden="true" className="ed-display mt-0.5 text-[1.75rem] leading-none text-ed-ink transition-transform group-open:rotate-45">
+                  +
                 </span>
               </summary>
-              <p className="mt-3 pr-10 leading-relaxed text-ink-soft">{faq.a}</p>
+              <p className="mt-3 pr-10 text-lg leading-relaxed text-ed-ink-2">{faq.a}</p>
             </details>
           ))}
         </div>

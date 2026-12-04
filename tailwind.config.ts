@@ -24,6 +24,19 @@ const config: Config = {
         brand: { DEFAULT: "#3D3DD6", dark: "#2E2EB0", light: "#ECECFB" },
         accent: { DEFAULT: "#0F9D8A", dark: "#0B7A6B", light: "#E3F4F1" },
         night: { DEFAULT: "#161B2E", soft: "#1F2540" },
+        // Editorial tema (yalnızca .ed kapsayıcısı içinde tanımlı değişkenler)
+        ed: {
+          paper: "var(--ed-paper)",
+          "paper-2": "var(--ed-paper-2)",
+          "paper-3": "var(--ed-paper-3)",
+          ink: "var(--ed-ink)",
+          "ink-2": "var(--ed-ink-2)",
+          muted: "var(--ed-muted)",
+          rule: "var(--ed-rule)",
+          "rule-2": "var(--ed-rule-2)",
+          accent: "var(--ed-accent)",
+          "accent-ink": "var(--ed-accent-ink)",
+        },
       },
       // Büyük başlıklarda Türkçe noktalı harflerin (İ, Ö, Ü) üst satıra değmemesi için
       // varsayılan 1.0–1.1 satır yükseklikleri gevşetildi.
