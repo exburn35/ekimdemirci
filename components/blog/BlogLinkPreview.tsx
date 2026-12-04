@@ -117,7 +117,7 @@ export default function BlogLinkPreview() {
     <AnimatePresence>
       {isVisible && data && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, x: "-50%", y: 0 }}
+         
           animate={{ opacity: 1, scale: 1, x: "-50%", y: "-100%" }}
           exit={{ opacity: 0, scale: 0.9, x: "-50%", y: 0 }}
           transition={{ type: "spring", damping: 25, stiffness: 400 }}

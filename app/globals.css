@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #f7f6f2;
-  --foreground: #161b2e;
+  --background: #f7f5f0;
+  --foreground: #0c0d12;
 }
 
 * {
@@ -20,15 +20,15 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif);
+  font-family: var(--font-ed-serif), Georgia, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: #ececfb;
-  color: #161b2e;
+  background: #ecf9ef;
+  color: #0c0d12;
 }
 
 /* Ensure text is visible even if animations fail */
@@ -38,18 +38,18 @@ h1, h2, h3, h4, h5, h6, p {
 
 @layer utilities {
   .glass {
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(247, 245, 240, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid #e6e3da;
+    border: 1px solid #d0cdc9;
   }
 
   .glass-strong {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(247, 245, 240, 0.96);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid #e6e3da;
-    box-shadow: 0 2px 4px rgba(22, 27, 46, 0.05), 0 12px 32px rgba(22, 27, 46, 0.08);
+    border: 1px solid #d0cdc9;
+    box-shadow: none;
   }
 }
 
@@ -70,7 +70,7 @@ h1, h2, h3, h4, h5, h6, p {
 .blog-content {
   font-size: 1.125rem;
   line-height: 1.8;
-  color: #3d4359;
+  color: #2a2b31;
 }
 
 .blog-content h2, .blog-content h3, .blog-content h4 {
@@ -78,19 +78,19 @@ h1, h2, h3, h4, h5, h6, p {
   margin-bottom: 1em;
   font-weight: 700;
   line-height: 1.3;
-  color: #161b2e;
+  color: #0c0d12;
 }
 
 .blog-content h2 {
   font-size: 2rem;
-  border-bottom: 1px solid #e6e3da;
+  border-bottom: 1px solid #d0cdc9;
   padding-bottom: 0.5rem;
   position: relative;
 }
 
 .blog-content h3 {
   font-size: 1.6rem;
-  color: #2e2eb0;
+  color: #015d2d;
 }
 
 .blog-content p {
@@ -98,7 +98,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .blog-content strong {
-  color: #161b2e;
+  color: #0c0d12;
   font-weight: 600;
 }
 
@@ -107,21 +107,21 @@ h1, h2, h3, h4, h5, h6, p {
   width: 100%;
   margin: 2.5em 0;
   border-collapse: collapse;
-  background: #ffffff;
-  border-radius: 12px;
+  background: #f7f5f0;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid #e6e3da;
+  border: 1px solid #d0cdc9;
 }
 
 .blog-content th, .blog-content td {
   padding: 1rem 1.25rem;
   text-align: left;
-  border-bottom: 1px solid #efede6;
+  border-bottom: 1px solid #edebe6;
 }
 
 .blog-content th {
-  background: #efede6;
-  color: #161b2e;
+  background: #edebe6;
+  color: #0c0d12;
   font-weight: 600;
   text-transform: uppercase;
   font-size: 0.85rem;
@@ -133,7 +133,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .blog-content tr:hover {
-  background: #faf9f6;
+  background: #edebe6;
 }
 
 /* Mobilde tablolar yatay kaydırılır, sayfayı taşırmaz */
@@ -154,11 +154,11 @@ h1, h2, h3, h4, h5, h6, p {
 .blog-content .bx-answer {
   margin: 0 0 1.75em;
   padding: 1.1rem 1.35rem;
-  border: 1px solid #d9d9f5;
-  border-left: 4px solid #3d3dd6;
-  border-radius: 0 14px 14px 0;
-  background: #f5f5fd;
-  color: #262b40;
+  border: 1px solid #d0cdc9;
+  border-left: 4px solid #007439;
+  border-radius: 0;
+  background: #edebe6;
+  color: #2a2b31;
 }
 
 .blog-content .bx-answer p {
@@ -182,20 +182,20 @@ h1, h2, h3, h4, h5, h6, p {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #3d3dd6;
+  color: #007439;
 }
 
 /* Not / uyarı kutusu */
 .blog-content .bx-note {
   margin: 2em 0;
   padding: 1.1rem 1.35rem;
-  border: 1px solid #cfe9e4;
-  border-radius: 14px;
-  background: #f1faf8;
+  border: 1px solid #d0cdc9;
+  border-radius: 0;
+  background: #edebe6;
 }
 
 .blog-content .bx-note .bx-label {
-  color: #0b7a6b;
+  color: #015d2d;
 }
 
 .blog-content .bx-note p:last-child,
@@ -207,16 +207,16 @@ h1, h2, h3, h4, h5, h6, p {
 /* Kaynaklar listesi */
 .blog-content ol.blog-sources {
   padding: 1.25rem 1.25rem 1.25rem 2.75rem;
-  border: 1px solid #e6e3da;
-  border-radius: 16px;
-  background: #ffffff;
+  border: 1px solid #d0cdc9;
+  border-radius: 0;
+  background: #f7f5f0;
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
 .blog-content ol.blog-sources li {
   margin-bottom: 0.9rem;
-  color: #4a5068;
+  color: #2a2b31;
 }
 
 .blog-content ol.blog-sources li:last-child {
@@ -225,13 +225,13 @@ h1, h2, h3, h4, h5, h6, p {
 
 /* Blockquotes */
 .blog-content blockquote {
-  border-left: 4px solid #3d3dd6;
-  background: #ececfb;
+  border-left: 4px solid #007439;
+  background: #ecf9ef;
   margin: 2.5em 0;
   padding: 1.5rem 2rem;
-  border-radius: 0 12px 12px 0;
+  border-radius: 0;
   font-style: italic;
-  color: #4a5068;
+  color: #2a2b31;
 }
 
 .blog-content blockquote p {
@@ -240,10 +240,10 @@ h1, h2, h3, h4, h5, h6, p {
 
 /* Code blocks */
 .blog-content pre {
-  background: #161b2e !important;
-  color: #e8eaf2;
+  background: #0c0d12 !important;
+  color: #f7f5f0;
   padding: 1.5rem;
-  border-radius: 12px;
+  border-radius: 0;
   margin: 2.5em 0;
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -251,10 +251,10 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .blog-content code {
-  color: #2e2eb0;
-  background: #ececfb;
+  color: #015d2d;
+  background: #ecf9ef;
   padding: 0.2em 0.4em;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .blog-content pre code {
@@ -264,9 +264,9 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .blog-content img {
-  border-radius: 16px;
+  border-radius: 0;
   margin: 3em auto;
-  box-shadow: 0 2px 4px rgba(22, 27, 46, 0.05), 0 12px 32px rgba(22, 27, 46, 0.08);
+  box-shadow: none;
   display: block;
 }
 
@@ -287,11 +287,11 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .blog-content li::marker {
-  color: #3d3dd6;
+  color: #007439;
 }
 
 .blog-content a {
-  color: #3d3dd6;
+  color: #007439;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
@@ -299,7 +299,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .blog-content a:hover {
-  color: #2e2eb0;
+  color: #015d2d;
   text-decoration-thickness: 2px;
 }
 
@@ -333,7 +333,7 @@ h1, h2, h3, h4, h5, h6, p {
   margin-top: 0.85rem;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #6b7085;
+  color: #615d57;
   text-align: center;
 }
 
@@ -341,9 +341,9 @@ h1, h2, h3, h4, h5, h6, p {
 .blog-content .ig {
   margin: 2.5em 0;
   padding: 1.5rem;
-  border: 1px solid #e6e3da;
-  border-radius: 24px;
-  background: linear-gradient(180deg, #ffffff 0%, #f7f6f2 100%);
+  border: 1px solid #d0cdc9;
+  border-radius: 0;
+  background: #f7f5f0;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -362,7 +362,7 @@ h1, h2, h3, h4, h5, h6, p {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #3d3dd6;
+  color: #007439;
 }
 
 .blog-content .ig-title {
@@ -370,13 +370,13 @@ h1, h2, h3, h4, h5, h6, p {
   font-size: 1.45rem;
   font-weight: 800;
   line-height: 1.25;
-  color: #161b2e;
+  color: #0c0d12;
 }
 
 .blog-content .ig-sub {
   margin-top: 0.3rem !important;
   font-size: 0.95rem;
-  color: #6b7085;
+  color: #615d57;
 }
 
 .blog-content ol.ig-steps {
@@ -389,10 +389,10 @@ h1, h2, h3, h4, h5, h6, p {
   position: relative;
   margin: 0 0 2.25rem;
   padding: 1.15rem;
-  border: 1px solid #e6e3da;
-  border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(22, 27, 46, 0.04), 0 6px 18px rgba(22, 27, 46, 0.05);
+  border: 1px solid #d0cdc9;
+  border-radius: 0;
+  background: #f7f5f0;
+  box-shadow: none;
 }
 
 .blog-content .ig-step::marker {
@@ -408,7 +408,7 @@ h1, h2, h3, h4, h5, h6, p {
   width: 2px;
   height: 1.45rem;
   margin-left: -1px;
-  background: #3d3dd6;
+  background: #007439;
   opacity: 0.35;
 }
 
@@ -437,8 +437,8 @@ h1, h2, h3, h4, h5, h6, p {
   justify-content: center;
   width: 2.4rem;
   height: 2.4rem;
-  border-radius: 12px;
-  background: #3d3dd6;
+  border-radius: 0;
+  background: #007439;
   color: #ffffff;
   font-weight: 800;
   font-size: 1.1rem;
@@ -447,20 +447,20 @@ h1, h2, h3, h4, h5, h6, p {
 .blog-content .ig-step-title {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #161b2e;
+  color: #0c0d12;
   line-height: 1.3;
 }
 
 .blog-content .ig-step-desc {
   font-size: 0.92rem;
-  color: #6b7085;
+  color: #615d57;
 }
 
 .blog-content .ig-flag {
   display: inline-block;
   margin-left: 0.4rem;
   padding: 0.1rem 0.55rem;
-  border-radius: 999px;
+  border-radius: 0;
   background: #fef0ee;
   color: #b42318;
   font-size: 0.7rem;
@@ -471,19 +471,19 @@ h1, h2, h3, h4, h5, h6, p {
 
 .blog-content .ig-sentence {
   padding: 0.85rem 1rem;
-  border-radius: 12px;
-  background: #f7f6f2;
+  border-radius: 0;
+  background: #f7f5f0;
   text-align: center;
   font-size: 1.15rem;
   font-style: italic;
-  color: #161b2e;
+  color: #0c0d12;
 }
 
 .blog-content .ig mark {
   padding: 0.05em 0.35em;
-  border-radius: 6px;
-  background: #ececfb;
-  color: #2e2eb0;
+  border-radius: 0;
+  background: #ecf9ef;
+  color: #015d2d;
   font-style: normal;
   font-weight: 700;
 }
@@ -491,7 +491,7 @@ h1, h2, h3, h4, h5, h6, p {
 .blog-content .ig-meta {
   margin-top: 0.75rem !important;
   font-size: 0.88rem;
-  color: #6b7085;
+  color: #615d57;
   text-align: center;
 }
 
@@ -499,9 +499,9 @@ h1, h2, h3, h4, h5, h6, p {
   display: inline-block;
   margin: 0.15rem 0.1rem;
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: #ececfb;
-  color: #2e2eb0;
+  border-radius: 0;
+  background: #ecf9ef;
+  color: #015d2d;
   font-size: 0.85rem;
   font-weight: 700;
   font-style: normal;
@@ -509,7 +509,7 @@ h1, h2, h3, h4, h5, h6, p {
 
 .blog-content .ig-chip.is-accent {
   background: #e3f4f1;
-  color: #0b7a6b;
+  color: #015d2d;
 }
 
 .blog-content .ig-rows {
@@ -523,25 +523,25 @@ h1, h2, h3, h4, h5, h6, p {
   align-items: center;
   gap: 0.6rem;
   padding: 0.6rem 0.8rem;
-  border-radius: 12px;
-  background: #f7f6f2;
+  border-radius: 0;
+  background: #f7f5f0;
 }
 
 .blog-content .ig-ctx {
   font-size: 0.92rem;
-  color: #3d4359;
+  color: #2a2b31;
 }
 
 .blog-content .ig-ctx b {
-  color: #161b2e;
+  color: #0c0d12;
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: #3d3dd6;
+  text-decoration-color: #007439;
   text-underline-offset: 3px;
 }
 
 .blog-content .ig-arrow {
-  color: #3d3dd6;
+  color: #007439;
   font-weight: 700;
 }
 
@@ -564,10 +564,10 @@ h1, h2, h3, h4, h5, h6, p {
   margin: 0;
   padding: 0.55rem 0.8rem;
   border: 1px dashed #d3cfc2;
-  border-radius: 12px;
-  background: #f7f6f2;
+  border-radius: 0;
+  background: #f7f5f0;
   font-weight: 700;
-  color: #161b2e;
+  color: #0c0d12;
   font-size: 0.95rem;
 }
 
@@ -578,13 +578,13 @@ h1, h2, h3, h4, h5, h6, p {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #6b7085;
+  color: #615d57;
 }
 
 .blog-content .ig-node {
   padding: 1rem;
-  border-radius: 16px;
-  background: #3d3dd6;
+  border-radius: 0;
+  background: #007439;
   color: #ffffff;
   text-align: center;
   font-size: 1.15rem;
@@ -601,7 +601,7 @@ h1, h2, h3, h4, h5, h6, p {
   gap: 0.7rem;
   padding: 1rem 1.15rem;
   border: 1px solid #b8e3db;
-  border-radius: 16px;
+  border-radius: 0;
   background: #e3f4f1;
   color: #0b4f46;
   font-size: 0.98rem;
@@ -614,7 +614,7 @@ h1, h2, h3, h4, h5, h6, p {
   justify-content: center;
   width: 1.8rem;
   height: 1.8rem;
-  border-radius: 999px;
+  border-radius: 0;
   background: #0f9d8a;
   color: #ffffff;
   font-weight: 800;
@@ -623,7 +623,7 @@ h1, h2, h3, h4, h5, h6, p {
 @media (max-width: 640px) {
   .blog-content .ig {
     padding: 1rem;
-    border-radius: 18px;
+    border-radius: 0;
   }
 
   .blog-content .ig-step {
@@ -781,3 +781,54 @@ h1, h2, h3, h4, h5, h6, p {
 @media (prefers-reduced-motion: reduce) {
   .ed *, .ed *::before, .ed *::after { transition: none !important; }
 }
+
+/* Site geneli: tüm başlıklar dar grotesk (ağırlık sayfadaki sınıftan gelir) */
+:where(.ed) :where(h1, h2, h3, h4) {
+  font-family: var(--font-ed-display), system-ui, sans-serif;
+  font-variation-settings: "wdth" 75;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+:where(.ed) :where(button, label, input, select, textarea) {
+  font-family: var(--font-ed-display), system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
+}
+
+/* Site geneli Editorial temizliği: dekoratif ışık halkaları, cam bulanıklığı ve gradyan yazılar kalkar */
+.ed [class^="blur-3xl"], .ed [class*=" blur-3xl"],
+.ed [class^="blur-2xl"], .ed [class*=" blur-2xl"],
+.ed [class^="blur-["], .ed [class*=" blur-["] {
+  display: none !important;
+}
+.ed [class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.ed .bg-clip-text {
+  background-image: none !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.ed [class*="bg-[linear-gradient"], .ed [class*="bg-[radial-gradient"] { background-image: none !important; }
+.ed [class*="bg-[#ff5f57]"], .ed [class*="bg-[#febc2e]"], .ed [class*="bg-[#28c840]"] { display: none !important; }
+/* Aralıklı büyük harf etiketler (eyebrow) sade etikete döner */
+.ed .uppercase { text-transform: none !important; letter-spacing: 0 !important; }
+.ed [class*="rounded-"] { border-radius: 0 !important; }
+.ed [class*="tracking-tight"] { letter-spacing: -0.01em !important; }
+/* Dolu renkli yüzeyler mürekkep olur; yeşil yalnızca vurgu (bağlantı, küçük işaret) olarak kalır */
+.ed .bg-brand, .ed .bg-accent, .ed .bg-blue-600, .ed .bg-blue-700, .ed .bg-purple-600, .ed .bg-purple-700,
+.ed .bg-indigo-600, .ed .bg-indigo-700, .ed .bg-violet-600, .ed .bg-green-600, .ed .bg-emerald-600,
+.ed .bg-teal-600, .ed .bg-cyan-600, .ed .bg-brand-dark, .ed .bg-accent-dark {
+  background-color: var(--ed-ink) !important;
+}
+.ed [class*="hover:bg-brand-dark"]:hover, .ed [class*="hover:bg-blue-7"]:hover, .ed [class*="hover:bg-purple-7"]:hover,
+.ed [class*="hover:bg-accent-dark"]:hover, .ed [class*="hover:bg-indigo-7"]:hover {
+  background-color: var(--ed-ink-2) !important;
+}
+.ed [class*="bg-gradient-to"][class*="from-brand "]:not(.bg-clip-text),
+.ed [class*="bg-gradient-to"][class*="from-purple-600 "]:not(.bg-clip-text),
+.ed [class*="bg-gradient-to"][class*="from-blue-600 "]:not(.bg-clip-text),
+.ed [class*="bg-gradient-to"][class*="from-indigo-600 "]:not(.bg-clip-text),
+.ed [class*="bg-gradient-to"][class*="from-purple-500 "]:not(.bg-clip-text),
+.ed [class*="bg-gradient-to"][class*="from-blue-500 "]:not(.bg-clip-text) {
+  background-image: none !important;
+  background-color: var(--ed-ink) !important;
+}
+.ed [class*="shadow-"] { box-shadow: none !important; }

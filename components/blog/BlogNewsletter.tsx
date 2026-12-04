@@ -57,7 +57,7 @@ export default function BlogNewsletter() {
 
           {status === "success" ? (
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+             
               animate={{ opacity: 1, scale: 1 }}
               className="p-6 bg-green-500/10 border border-green-500/20 rounded-2xl max-w-md mx-auto text-green-600 text-sm font-semibold shadow-sm"
             >

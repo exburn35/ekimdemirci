@@ -17,7 +17,7 @@ export default function TrustBar() {
     <section className="py-12 bg-canvas border-y border-line relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+         
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -32,7 +32,7 @@ export default function TrustBar() {
           {clients.map((client, index) => (
             <motion.div
               key={client}
-              initial={{ opacity: 0, scale: 0.8 }}
+             
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}

@@ -64,7 +64,7 @@ export default function ServiceLeadForm() {
   if (status === "success") {
     return (
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
+       
         animate={{ opacity: 1, scale: 1 }}
         className="bg-green-500/10 border border-green-500/20 rounded-2xl p-8 text-center"
       >
@@ -132,7 +132,7 @@ export default function ServiceLeadForm() {
 
           {status === "error" && (
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+             
               animate={{ opacity: 1, y: 0 }}
               className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-600 text-sm font-medium"
             >

@@ -28,7 +28,7 @@ export default function CaseStudyClient({ study, relatedStories }: { study: Case
           </Link>
 
           <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+           
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-left"
@@ -74,7 +74,7 @@ export default function CaseStudyClient({ study, relatedStories }: { study: Case
       <section className="pt-16 pb-0 bg-gradient-to-b from-canvas to-canvas-alt relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+           
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -100,7 +100,7 @@ export default function CaseStudyClient({ study, relatedStories }: { study: Case
             
             {/* SVG Grafik Karşılaştırma Bloğu */}
             <motion.div
-              initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.95 }}
+             
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -144,7 +144,7 @@ export default function CaseStudyClient({ study, relatedStories }: { study: Case
               
               {/* Clicks metric card */}
               <motion.div
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+               
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -160,7 +160,7 @@ export default function CaseStudyClient({ study, relatedStories }: { study: Case
 
               {/* Impressions metric card */}
               <motion.div
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+               
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1, duration: 0.5 }}
@@ -176,7 +176,7 @@ export default function CaseStudyClient({ study, relatedStories }: { study: Case
 
               {/* Position metric card */}
               <motion.div
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+               
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2, duration: 0.5 }}
@@ -192,7 +192,7 @@ export default function CaseStudyClient({ study, relatedStories }: { study: Case
 
               {/* CTR metric card */}
               <motion.div
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+               
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3, duration: 0.5 }}
@@ -241,7 +241,7 @@ export default function CaseStudyClient({ study, relatedStories }: { study: Case
               {study.timeline.map((step, idx) => (
                 <motion.div
                   key={step.period}
-                  initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -20 }}
+                 
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1, duration: 0.5 }}

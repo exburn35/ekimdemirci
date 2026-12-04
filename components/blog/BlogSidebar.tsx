@@ -44,7 +44,7 @@ export default function BlogSidebar({ category, posts }: BlogSidebarProps) {
 
       {/* Service Banner Embed */}
       <div className="relative rounded-2xl overflow-hidden group">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-blue-600 opacity-90 transition-opacity group-hover:opacity-100" />
+        <div className="absolute inset-0 border border-ed-rule bg-ed-paper-2" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#161b2e12_1px,transparent_1px),linear-gradient(to_bottom,#161b2e12_1px,transparent_1px)] bg-[size:12px_12px]" />
         
         <div className="relative p-8 text-center">
@@ -63,7 +63,7 @@ export default function BlogSidebar({ category, posts }: BlogSidebarProps) {
 
       {/* GEO Consultancy Banner Embed */}
       <div className="relative rounded-2xl overflow-hidden group">
-        <div className="absolute inset-0 bg-gradient-to-br from-brand to-accent opacity-90 transition-opacity group-hover:opacity-100" />
+        <div className="absolute inset-0 border border-ed-rule bg-ed-paper-2" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#161b2e12_1px,transparent_1px),linear-gradient(to_bottom,#161b2e12_1px,transparent_1px)] bg-[size:12px_12px]" />
         
         <div className="relative p-8 text-center">

@@ -55,49 +55,35 @@ export default function NavScrollWrapper({
   };
 
   return (
-    <nav
-      ref={navRef}
-      className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-[1400px] transition-all duration-300 px-4"
-    >
+    <nav ref={navRef} className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`mx-auto px-6 py-3.5 rounded-full border transition-all duration-300 ${
-          isScrolled
-            ? "bg-white/90 backdrop-blur-lg border-line shadow-lift"
-            : "bg-white/75 backdrop-blur-md border-line shadow-card"
-        }`}
+        className={`border-b bg-ed-paper transition-colors ${isScrolled ? "border-ed-ink" : "border-ed-rule"}`}
       >
-        <div className="flex items-center justify-between">
+        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {children}
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden text-ink p-2 hover:bg-ink/5 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+            className="flex h-11 w-11 items-center justify-center border border-ed-ink text-ed-ink lg:hidden"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu-drawer"
             aria-label="Menüyü aç/kapa"
           >
-            {isMobileMenuOpen ? (
-              <X size={24} aria-hidden="true" />
-            ) : (
-              <Menu size={24} aria-hidden="true" />
-            )}
+            {isMobileMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer - Always in DOM for SEO crawlers, toggled via CSS */}
+      {/* Mobil menü her zaman DOM'da (tarayıcılar için), CSS ile açılıp kapanır */}
       <div
         id="mobile-menu-drawer"
         role="region"
         aria-label="Mobil Navigasyon Menüsü"
         data-open={isMobileMenuOpen ? "true" : "false"}
         onClick={handleMobileDrawerClick}
-        className={`lg:hidden bg-canvas/98 backdrop-blur-2xl border border-line rounded-2xl mt-2 overflow-hidden shadow-2xl flex flex-col transition-all duration-300 ${
-          isMobileMenuOpen
-            ? "max-h-[85vh] opacity-100 visible translate-y-0"
-            : "max-h-0 opacity-0 invisible -translate-y-2 pointer-events-none"
+        className={`flex flex-col border-b-4 border-ed-ink bg-ed-paper lg:hidden ${
+          isMobileMenuOpen ? "visible max-h-[90vh]" : "invisible pointer-events-none max-h-0 overflow-hidden"
         }`}
       >
         {mobileDrawer}

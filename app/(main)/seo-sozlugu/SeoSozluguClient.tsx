@@ -172,7 +172,7 @@ export default function SeoSozluguClient() {
   return (
     <div id="sozluk">
       {/* Araç çubuğu */}
-      <div className="sticky top-20 z-20 lg:top-[70px] -mx-4 border-b border-line bg-canvas/95 px-4 pb-3 pt-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-[68px] z-20 -mx-4 border-b border-line bg-canvas/95 px-4 pb-3 pt-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-faint" />
           <input
