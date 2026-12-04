@@ -13,6 +13,7 @@ import HomeFaq from "@/components/home/HomeFaq";
 import HomeAuditForm from "@/components/home/HomeAuditForm";
 import type { Metadata } from "next";
 import { getAllBlogPosts } from "@/lib/blog";
+import { edFontVars } from "@/lib/editorialFonts";
 
 const description =
   "SEO ve GEO danışmanı Ekim Demirci; markanızı Google aramalarında ve ChatGPT, Gemini, Perplexity gibi yapay zeka cevaplarında görünür kılar. Ücretsiz ön analiz isteyin.";
@@ -36,7 +37,7 @@ export default function Home() {
   const posts = getAllBlogPosts();
 
   return (
-    <>
+    <div className={`ed ${edFontVars}`}>
       <PersonSchema />
       <HomeHero />
       <HomeProofBand />
@@ -50,6 +51,6 @@ export default function Home() {
       <HomeResources posts={posts} />
       <HomeFaq />
       <HomeAuditForm />
-    </>
+    </div>
   );
 }

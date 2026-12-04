@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, Building2, Check, Minus, UserRound, X } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 const comparison = [
@@ -18,91 +17,69 @@ const notFor = [
 
 export default function HomeWhyIndependent() {
   return (
-    <section className="bg-canvas-alt py-12 md:py-16">
+    <section className="py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Neden benimle çalışmalı?"
           title="Ajansla çalışmak ile benimle çalışmak arasındaki fark"
           intro="Ajansların da doğru tercih olduğu durumlar var; özellikle aynı anda pek çok kanalı yönetmeniz gerekiyorsa. Ama hedefiniz arama ve yapay zeka görünürlüğüyse, tek bir uzmanın derinliği çoğu zaman daha hızlı sonuç getirir. Aşağıda iki çalışma modelini aynı başlıklar altında yan yana görebilirsiniz."
         />
 
-        <div className="relative grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-8">
-          {/* Ajans modeli */}
-          <div className="rounded-3xl border border-line bg-canvas p-6 md:p-8">
-            <div className="mb-6 flex items-center gap-3 border-b border-line pb-5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink/[0.06] text-ink-muted">
-                <Building2 className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-faint">Seçenek 1</p>
-                <h3 className="text-xl font-bold text-ink-soft">Tipik bir ajansla çalıştığınızda</h3>
-              </div>
-            </div>
-            <dl className="space-y-5">
+        {/* Masaüstü: karşılaştırma tablosu */}
+        <div className="mt-12 hidden md:block">
+          <table className="w-full text-left text-base">
+            <caption className="sr-only">Ajansla çalışmak ile benimle çalışmak karşılaştırması</caption>
+            <thead className="ed-rule-heavy">
+              <tr className="ed-label">
+                <th scope="col" className="w-1/5 py-3 pr-6 font-medium text-ed-muted">Başlık</th>
+                <th scope="col" className="w-2/5 py-3 pr-6 font-medium text-ed-muted">Tipik bir ajansla</th>
+                <th scope="col" className="w-2/5 py-3 font-medium text-ed-ink">Benimle</th>
+              </tr>
+            </thead>
+            <tbody>
               {comparison.map((row) => (
-                <div key={row.label}>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-ink-faint">{row.label}</dt>
-                  <dd className="mt-1.5 flex gap-2.5 text-[15px] leading-relaxed text-ink-muted">
-                    <Minus className="mt-1 h-4 w-4 shrink-0 text-ink-faint" />
-                    {row.agency}
-                  </dd>
-                </div>
+                <tr key={row.label} className="ed-hair border-t">
+                  <th scope="row" className="ed-label py-4 pr-6 align-top font-medium text-ed-ink">{row.label}</th>
+                  <td className="py-4 pr-6 align-top text-ed-muted">{row.agency}</td>
+                  <td className="py-4 align-top font-medium text-ed-ink">{row.me}</td>
+                </tr>
               ))}
-            </dl>
-          </div>
-
-          {/* Ortadaki VS rozeti (masaüstü) */}
-          <span
-            aria-hidden="true"
-            className="absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-sm font-bold text-ink-muted shadow-card lg:flex"
-          >
-            VS
-          </span>
-
-          {/* Benimle çalışmak */}
-          <div className="rounded-3xl border-2 border-brand bg-white p-6 shadow-lift md:p-8">
-            <div className="mb-6 flex items-center gap-3 border-b border-brand/15 pb-5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white">
-                <UserRound className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Seçenek 2</p>
-                <h3 className="text-xl font-bold text-ink">Benimle çalıştığınızda</h3>
-              </div>
-            </div>
-            <dl className="space-y-5">
-              {comparison.map((row) => (
-                <div key={row.label}>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-brand">{row.label}</dt>
-                  <dd className="mt-1.5 flex gap-2.5 text-[15px] font-medium leading-relaxed text-ink">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-accent" />
-                    {row.me}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <Link
-              href="/hakkimda"
-              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-dark"
-            >
-              Beni daha yakından tanıyın <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+            </tbody>
+          </table>
         </div>
 
-        {/* Kimler için değil */}
-        <div className="mt-6 rounded-3xl bg-night p-6 text-white md:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
-            <div className="lg:w-1/3">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Dürüst olmak gerekirse</p>
-              <h3 className="mt-2 text-xl font-bold">Şu durumlarda doğru kişi ben değilim</h3>
+        {/* Mobil: başlık başına iki satır */}
+        <dl className="ed-rule-heavy mt-10 md:hidden">
+          {comparison.map((row) => (
+            <div key={row.label} className="ed-hair border-b py-4">
+              <dt className="ed-label text-base text-ed-ink">{row.label}</dt>
+              <dd className="mt-2 text-base text-ed-muted">
+                <span className="ed-label text-sm">Ajansla: </span>
+                {row.agency}
+              </dd>
+              <dd className="mt-1 text-base font-medium text-ed-ink">
+                <span className="ed-label text-sm font-medium">Benimle: </span>
+                {row.me}
+              </dd>
             </div>
-            <ul className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
-              {notFor.map((item) => (
-                <li key={item} className="flex gap-3 rounded-2xl bg-white/[0.06] p-4 text-[15px] leading-relaxed text-white/85">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10">
-                    <X className="h-3 w-3" />
-                  </span>
+          ))}
+        </dl>
+
+        <Link href="/hakkimda" className="ed-link ed-label mt-6 inline-block text-base text-ed-ink">
+          Beni daha yakından tanıyın
+        </Link>
+
+        {/* Kimler için değil: sayfadaki tek mürekkep bandı */}
+        <div className="mt-12 bg-ed-ink p-6 text-ed-accent-ink md:p-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <h3 className="ed-display text-[2rem] lg:col-span-4">Şu durumlarda doğru kişi ben değilim</h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-3 lg:col-span-8">
+              {notFor.map((item, i) => (
+                <li
+                  key={item}
+                  className={`border-white/20 py-3 text-lg leading-relaxed sm:px-5 sm:py-0 ${
+                    i > 0 ? "border-t sm:border-l sm:border-t-0" : "sm:pl-0"
+                  }`}
+                >
                   {item}
                 </li>
               ))}

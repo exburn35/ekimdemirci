@@ -677,3 +677,107 @@ h1, h2, h3, h4, h5, h6, p {
   width: auto;
   max-width: 100%;
 }
+
+/* ───────────────── Editorial tema (Hallmark "Editorial") ─────────────────
+   Yalnızca .ed kapsayıcısı içinde geçerlidir. Köşe yok, gölge yok, iki çizgi kalınlığı,
+   dar grotesk başlık + serif metin, tek vurgu rengi (matbaa yeşili). */
+.ed {
+  --ed-paper: oklch(97% 0.007 86);
+  --ed-paper-2: oklch(94% 0.010 86);
+  --ed-paper-3: oklch(91% 0.012 84);
+  --ed-ink: oklch(16% 0.012 280);
+  --ed-ink-2: oklch(29% 0.011 280);
+  --ed-muted: oklch(48% 0.010 75);
+  --ed-rule: oklch(85% 0.009 85);
+  --ed-rule-2: oklch(64% 0.010 80);
+  --ed-accent: oklch(49% 0.130 152);
+  --ed-accent-ink: oklch(98% 0.005 88);
+  --ed-focus: oklch(52% 0.135 152);
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  font-family: var(--font-ed-serif), Georgia, serif;
+  font-size: 18px;
+  line-height: 1.55;
+  font-variant-numeric: oldstyle-nums;
+}
+.ed ::selection { background: var(--ed-accent); color: var(--ed-accent-ink); }
+.ed :focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+
+.ed-display {
+  font-family: var(--font-ed-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+  font-variant-numeric: lining-nums;
+}
+.ed-label {
+  font-family: var(--font-ed-display), system-ui, sans-serif;
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "opsz" 12;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0;
+}
+.ed-rule-heavy { border-top: 4px solid var(--ed-ink); }
+.ed-hair { border-color: var(--ed-rule); }
+
+.ed-btn,
+.ed-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  font-family: var(--font-ed-display), system-ui, sans-serif;
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "opsz" 12;
+  font-size: 1rem;
+  white-space: nowrap;
+  border-radius: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ed-btn { background: var(--ed-ink); color: var(--ed-accent-ink); }
+.ed-btn:hover { background: var(--ed-ink-2); }
+.ed-btn:disabled { opacity: 0.55; }
+.ed-btn-line { border: 1px solid var(--ed-ink); color: var(--ed-ink); background: transparent; }
+.ed-btn-line:hover { background: var(--ed-paper-2); }
+
+.ed-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--ed-rule-2);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.ed-link:hover { color: var(--ed-accent); text-decoration-color: var(--ed-accent); }
+
+.ed-photo {
+  position: relative;
+  overflow: hidden;
+}
+.ed-photo img { filter: saturate(0.9) contrast(1.04); }
+.ed-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  pointer-events: none;
+}
+
+.ed-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 1rem;
+  background: var(--ed-paper);
+  border: 1px solid var(--ed-rule-2);
+  border-radius: 0;
+  color: var(--ed-ink);
+  font-size: 1rem;
+  transition: border-color 0.15s ease;
+}
+.ed-input::placeholder { color: var(--ed-muted); }
+.ed-input:focus { outline: none; border-color: var(--ed-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ed *, .ed *::before, .ed *::after { transition: none !important; }
+}
