@@ -52,7 +52,7 @@ export default function NotFound() {
 
           {/* Error Message */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+           
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
             className="space-y-4"
@@ -68,7 +68,7 @@ export default function NotFound() {
 
           {/* Action Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+           
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8"
@@ -98,7 +98,7 @@ export default function NotFound() {
 
           {/* Quick Links */}
           <motion.div
-            initial={{ opacity: 0 }}
+           
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
             className="pt-12"
@@ -113,7 +113,7 @@ export default function NotFound() {
               ].map((link, index) => (
                 <motion.div
                   key={link.name}
-                  initial={{ opacity: 0, scale: 0.8 }}
+                 
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.9 + index * 0.1, duration: 0.4 }}
                 >
@@ -130,7 +130,7 @@ export default function NotFound() {
 
           {/* Decorative Elements */}
           <motion.div
-            initial={{ opacity: 0 }}
+           
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}
             className="absolute -bottom-20 left-1/2 transform -translate-x-1/2 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"

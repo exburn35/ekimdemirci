@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown } from "lucide-react";
 
 interface NavDropdownProps {
   id: string;
@@ -97,40 +96,32 @@ export default function NavDropdown({
         aria-controls={id}
         aria-haspopup="true"
         onClick={handleClick}
-        className="text-sm font-medium text-ink-soft hover:text-ink transition-colors duration-200 relative group flex items-center gap-1 whitespace-nowrap focus:outline-none focus-visible:text-ink"
+        className="ed-label flex items-center gap-1.5 whitespace-nowrap text-[15px] text-ed-ink-2 hover:text-ed-ink focus-visible:text-ed-ink"
       >
         {label}
-        <ChevronDown
-          className={`w-4 h-4 transition-transform duration-200 ${
-            isVisible
-              ? "rotate-180"
-              : "group-hover:rotate-180 group-focus-within:rotate-180"
-          }`}
-          aria-hidden="true"
-        />
-        <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full group-focus-within:w-full" />
+        <span aria-hidden="true" className={`text-lg leading-none transition-transform ${isVisible ? "rotate-45" : ""}`}>
+          +
+        </span>
       </button>
 
-      {/* Dropdown panel: ALWAYS in DOM, toggled via CSS classes & data attributes */}
+      {/* Panel her zaman DOM'da; CSS sınıflarıyla gösterilir */}
       <div
         id={id}
         role="region"
         aria-labelledby={`${id}-trigger`}
         onClick={handleDropdownClick}
-        className={`absolute top-full left-0 mt-2 ${widthClass} bg-white backdrop-blur-xl border border-line shadow-lift rounded-xl overflow-hidden shadow-xl transition-all duration-200 z-50
-          before:content-[''] before:absolute before:-top-3 before:left-0 before:w-full before:h-3
+        className={`absolute left-0 top-full z-50 mt-[17px] ${widthClass} border border-ed-ink border-t-4 bg-ed-paper
+          before:absolute before:-top-5 before:left-0 before:h-5 before:w-full before:content-['']
           ${
             isEscaped
-              ? "opacity-0 invisible pointer-events-none -translate-y-2"
+              ? "invisible pointer-events-none"
               : isVisible
-              ? "opacity-100 visible translate-y-0 pointer-events-auto"
-              : "opacity-0 invisible -translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:pointer-events-auto"
+              ? "visible pointer-events-auto"
+              : "invisible pointer-events-none group-focus-within:visible group-focus-within:pointer-events-auto group-hover:visible group-hover:pointer-events-auto"
           }
         `}
       >
-        <div className="py-2">
-          {children}
-        </div>
+        {children}
       </div>
     </div>
   );

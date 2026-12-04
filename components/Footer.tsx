@@ -1,10 +1,4 @@
 import Link from "next/link";
-import { 
-  ArrowRight,
-  Mail,
-  MapPin,
-  Phone
-} from "lucide-react";
 import Image from "next/image";
 import Logo from "./Logo";
 import { socialChannels } from "@/lib/social";
@@ -42,126 +36,84 @@ const legal = [
   { name: "Çerez Politikası", href: "/cerez-politikasi" },
 ];
 
+const columns = [
+  { title: "Sayfalar", links: quickLinks },
+  { title: "Hizmetler", links: services },
+  { title: "Kaynaklar", links: resources },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-night pt-24 pb-12 overflow-hidden relative">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] [background-size:24px_24px] opacity-20" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-16">
-          {/* Brand Column */}
+    <footer className="bg-ed-paper pb-10 pt-16 md:pt-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="ed-rule-heavy grid grid-cols-1 gap-10 pt-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-3">
-            <Link href="/" className="mb-6 inline-block rounded-2xl bg-white px-4 py-2">
-              <Logo className="h-10 w-auto" textClassName="text-2xl font-bold tracking-tight text-[#392F67]" />
+            <Link href="/" className="inline-block" aria-label="Ekim Demirci ana sayfa">
+              <Logo className="h-10 w-auto" textClassName="ed-display text-[1.75rem] text-ed-ink" />
             </Link>
-            <p className="text-gray-400 mb-8 leading-relaxed">
-              Veri odaklı SEO stratejileriyle dijital varlığınızı büyütüyor, 
-              sürdürülebilir organik trafik ve artan dönüşüm oranları sağlıyorum.
+            <p className="mt-5 text-base leading-relaxed text-ed-ink-2">
+              Veri odaklı SEO stratejileriyle dijital varlığınızı büyütüyor, sürdürülebilir organik trafik ve artan
+              dönüşüm oranları sağlıyorum.
             </p>
-            <div className="flex gap-4">
+            <ul className="mt-6 flex gap-2">
               {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-300 hover:-translate-y-1"
-                  aria-label={social.name}
-                >
-                  <Image src={social.logo} alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
-                </a>
+                <li key={social.name}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className="flex h-12 w-12 items-center justify-center border border-ed-rule-2 transition-colors hover:border-ed-ink hover:bg-ed-paper-2"
+                  >
+                    <Image src={social.logo} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
+                  </a>
+                </li>
               ))}
+            </ul>
+          </div>
+
+          {columns.map((col) => (
+            <div key={col.title} className="lg:col-span-2">
+              <h3 className="ed-label text-base text-ed-muted">{col.title}</h3>
+              <ul className="mt-3">
+                {col.links.map((link) => (
+                  <li key={link.href} className="ed-hair border-b">
+                    <Link href={link.href} className="block py-2 text-base text-ed-ink hover:text-ed-accent">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          ))}
 
-          {/* Links Columns */}
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Hızlı Bağlantılar</h3>
-            <ul className="space-y-4">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-400 hover:text-purple-400 transition-colors duration-200"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Hizmetler</h3>
-            <ul className="space-y-4">
-              {services.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-400 hover:text-purple-400 transition-colors duration-200"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Kaynaklar</h3>
-            <ul className="space-y-4">
-              {resources.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-400 hover:text-purple-400 transition-colors duration-200"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div className="lg:col-span-3 mt-8 lg:mt-0">
-            <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">İletişim</h3>
-            <ul className="space-y-4">
-              <li>
-                <a href={`mailto:${SITE_CONFIG.email}`} className="group flex items-center gap-3 text-gray-400 hover:text-purple-400 transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-purple-500/10 group-hover:border-purple-500/30 transition-all">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <span>{SITE_CONFIG.email}</span>
+          <div className="lg:col-span-3">
+            <h3 className="ed-label text-base text-ed-muted">İletişim</h3>
+            <ul className="mt-3">
+              <li className="ed-hair border-b">
+                <a href={`mailto:${SITE_CONFIG.email}`} className="block break-all py-2 text-base text-ed-ink hover:text-ed-accent">
+                  {SITE_CONFIG.email}
                 </a>
               </li>
-              <li>
-                <div className="group flex items-center gap-3 text-gray-400">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <span>{SITE_CONFIG.address}</span>
-                </div>
-              </li>
+              <li className="ed-hair border-b py-2 text-base text-ed-ink-2">{SITE_CONFIG.address}</li>
             </ul>
+            <Link href="/iletisim" className="ed-btn-line mt-5">
+              Bana yazın
+            </Link>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} Ekim Demirci. Tüm hakları saklıdır.
-          </p>
-          <div className="flex gap-6">
-            <Link href="/gizlilik-politikasi" className="text-gray-500 hover:text-white text-sm transition-colors">
-              Gizlilik Politikası
-            </Link>
-            <Link href="/kullanim-kosullari" className="text-gray-500 hover:text-white text-sm transition-colors">
-              Kullanım Koşulları
-            </Link>
-          </div>
+        <div className="ed-hair mt-14 flex flex-col gap-4 border-t pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm text-ed-muted">© {new Date().getFullYear()} Ekim Demirci. Tüm hakları saklıdır.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {legal.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="ed-link text-sm text-ed-muted">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

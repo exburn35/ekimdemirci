@@ -30,7 +30,7 @@ export default function GoogleAIOverviewSection() {
           
           {/* Left Side: Mockup */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+           
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -134,7 +134,7 @@ export default function GoogleAIOverviewSection() {
 
           {/* Right Side: Content */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+           
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}

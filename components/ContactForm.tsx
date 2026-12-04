@@ -87,7 +87,7 @@ export default function ContactForm({
     <section className="py-16 bg-canvas border-t border-line relative z-10">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+         
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -189,7 +189,7 @@ export default function ContactForm({
 
             {submitStatus === "success" && (
               <motion.div
-                initial={{ opacity: 0, y: -10 }}
+               
                 animate={{ opacity: 1, y: 0 }}
                 className="p-4 bg-green-500/10 border border-green-500/20 rounded-xl text-green-600 text-sm font-medium shadow-sm"
               >
@@ -199,7 +199,7 @@ export default function ContactForm({
 
             {submitStatus === "error" && (
               <motion.div
-                initial={{ opacity: 0, y: -10 }}
+               
                 animate={{ opacity: 1, y: 0 }}
                 className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-600 text-sm font-medium shadow-sm"
               >

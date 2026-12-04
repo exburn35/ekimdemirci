@@ -13,7 +13,7 @@ export default function Logo({ className, textClassName }: LogoProps) {
         viewBox="0 0 160 100" 
         fill="none" 
         xmlns="http://www.w3.org/2000/svg"
-        className="w-auto h-12" // Default height, scalable
+        className="h-full w-auto"
       >
         {/* The 'e' outside ring */}
         <path d="M12.6,56.7 c0,22,17,39.9,39.1,39.9 c11.5,0,22.1-5,29.3-13.1 l-14.7-14.1 c-3.9,4.2-9.4,6.7-15.5,6.7 c-9.1,0-16.7-5.9-19-14.2 H86 c0.3-1.7,0.5-3.5,0.5-5.3 c0-21.8-17.7-39.6-39.6-39.6 C23.6,17,4,33.5,4,55 C4,55.6,4,56.1,4.1,56.7 H12.6 z M46.9,34 c9.3,0,17.2,6.5,19.2,15.1 H27.7 C29.7,40.5,37.6,34,46.9,34 z" fill="#392F67"/>
@@ -30,8 +30,7 @@ export default function Logo({ className, textClassName }: LogoProps) {
       
       {/* Custom Text specifically matching the font style of "ekimdemirci" */}
       <span 
-        className={textClassName || "text-2xl font-bold tracking-tight text-[#392F67]"}
-        style={{ fontFamily: "'Inter', sans-serif" }} // Using Inter as fallback to closest geometry
+        className={textClassName || "ed-display text-2xl text-ed-ink"}
       >
         ekimdemirci
       </span>

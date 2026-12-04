@@ -33,9 +33,16 @@ Başlıklar ve paragraflar **asla yarıda kesilip alt satıra itilmez.**
 
 ## 4. Tasarım
 
-- Açık ve sıcak tema: `tailwind.config.ts` içindeki token'lar kullanılır
-  (`canvas`, `ink`, `line`, `brand`, `accent`, `night`). Koyu hex renkler ve `text-white` yalnızca koyu
-  (`bg-night`) zeminlerde ve renkli butonlarda kullanılır.
+- Site geneli **Hallmark Editorial** teması: kâğıt zemin, mürekkep metin, tek vurgu rengi matbaa yeşili
+  (ekranın %5'inden az). Başlıklar Bricolage Grotesque (dar, kalın), gövde Source Serif 4. Font ve `.ed`
+  sınıfı `app/layout.tsx` içinde `<body>`'ye verilir.
+- Yeni bölümlerde `ed-*` sınıfları/token'ları kullanılır (`ed-display`, `ed-label`, `ed-rule-heavy`, `ed-hair`,
+  `ed-btn`, `ed-btn-line`, `ed-link`, `ed-input`, `ed-photo`; renkler `text-ed-ink`, `bg-ed-paper-2` vb.).
+  Eski token adları (`canvas`, `ink`, `line`, `brand`, `accent`, `night`) Editorial değerlerine eşlendi.
+- Yasak: köşe yuvarlama, gölge, gradyan, ışık halkası (blur), hap etiket, başlık üstü büyük harfli etiket,
+  başlıkta tek renkli kelime, sahte pencere/arayüz süsü, kaydırınca beliren (reveal) animasyon.
+  Hareket yalnızca durum değişiminde (hover, açılma). `globals.css` sonundaki genel kurallar eski bileşenlerdeki
+  bu kalıntıları bastırır; yeni kodda bu sınıflar hiç yazılmaz.
 - Görseller sitenin kullandığı `ekimdemirci-main/public/` klasörüne konur (dış klasördeki `public/` kullanılmaz).
   Dosya adlarında boşluk, Türkçe karakter ve büyük harf olmaz.
 

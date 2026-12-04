@@ -16,7 +16,7 @@ export default function ToolsSection() {
     <section className="py-16 bg-gradient-to-b from-canvas to-canvas-alt">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+         
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -37,7 +37,7 @@ export default function ToolsSection() {
             return (
               <motion.div
                 key={tool.name}
-                initial={{ opacity: 0, y: 30 }}
+               
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}

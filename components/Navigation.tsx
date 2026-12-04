@@ -55,83 +55,51 @@ const sectorsList = [
   { name: "Kurumsal ve B2B SEO", href: "/sektorel-seo-hizmetleri/kurumsal-b2b-seo", desc: "Uzun satış döngüsüne uygun içerik" },
 ];
 
+const pageLinks = [
+  { name: "Vaka Analizleri", href: "/basari-hikayeleri" },
+  { name: "Fiyatlar", href: "/seo-danismanlik-fiyatlari" },
+  { name: "SEO Ajansları", href: "/seo-ajanslari" },
+  { name: "Blog", href: "/blog" },
+  { name: "SEO Sözlüğü", href: "/seo-sozlugu" },
+  { name: "Hakkımda", href: "/hakkimda" },
+];
+
 export default function Navigation() {
   const mobileDrawerContent = (
     <>
-      {/* Scrollable Nav Area */}
-      <div className="px-3 py-4 space-y-1 max-h-[65vh] overflow-y-auto hidden-scrollbar">
-        {/* Mobile Hizmetler Accordion */}
+      <div className="max-h-[70vh] overflow-y-auto px-4 sm:px-6">
         <MobileAccordion id="mobile-services" label="Hizmetler">
           {servicesList.map((service) => (
-            <Link
-              key={service.name}
-              href={service.href}
-              className="block text-[15px] text-ink-soft hover:text-ink bg-transparent hover:bg-ink/[0.03] rounded-lg transition-all py-2.5 px-3"
-            >
-              <div className="font-medium text-ink">{service.name}</div>
-              <div className="text-xs text-ink-muted mt-0.5">{service.desc}</div>
+            <Link key={service.name} href={service.href} className="block py-2.5 hover:text-ed-accent">
+              <span className="ed-label block text-base text-ed-ink">{service.name}</span>
+              <span className="block text-sm text-ed-muted">{service.desc}</span>
             </Link>
           ))}
         </MobileAccordion>
 
         <MobileAccordion id="mobile-sectors" label="Sektörler">
           {sectorsList.map((sector) => (
-            <Link
-              key={sector.href}
-              href={sector.href}
-              className="block text-[15px] text-ink-soft hover:text-ink bg-transparent hover:bg-ink/[0.03] rounded-lg transition-all py-2.5 px-3"
-            >
-              <div className="font-medium text-ink">{sector.name}</div>
-              <div className="text-xs text-ink-muted mt-0.5">{sector.desc}</div>
+            <Link key={sector.href} href={sector.href} className="block py-2.5 hover:text-ed-accent">
+              <span className="ed-label block text-base text-ed-ink">{sector.name}</span>
+              <span className="block text-sm text-ed-muted">{sector.desc}</span>
             </Link>
           ))}
         </MobileAccordion>
 
-        <Link
-          href="/basari-hikayeleri"
-          className="block text-ink-soft hover:text-ink hover:bg-ink/[0.03] active:bg-ink/5 rounded-xl transition-all p-3.5 font-medium border border-transparent hover:border-line"
-        >
-          Vaka Analizleri
-        </Link>
-        <Link
-          href="/seo-danismanlik-fiyatlari"
-          className="block text-ink-soft hover:text-ink hover:bg-ink/[0.03] active:bg-ink/5 rounded-xl transition-all p-3.5 font-medium border border-transparent hover:border-line"
-        >
-          Fiyatlar
-        </Link>
-        <Link
-          href="/seo-ajanslari"
-          className="block text-ink-soft hover:text-ink hover:bg-ink/[0.03] active:bg-ink/5 rounded-xl transition-all p-3.5 font-medium border border-transparent hover:border-line"
-        >
-          SEO Ajansları
-        </Link>
-        <Link
-          href="/blog"
-          className="block text-ink-soft hover:text-ink hover:bg-ink/[0.03] active:bg-ink/5 rounded-xl transition-all p-3.5 font-medium border border-transparent hover:border-line"
-        >
-          Blog
-        </Link>
-        <Link
-          href="/seo-sozlugu"
-          className="block text-ink-soft hover:text-ink hover:bg-ink/[0.03] active:bg-ink/5 rounded-xl transition-all p-3.5 font-medium border border-transparent hover:border-line"
-        >
-          SEO Sözlüğü
-        </Link>
-        <Link
-          href="/hakkimda"
-          className="block text-ink-soft hover:text-ink hover:bg-ink/[0.03] active:bg-ink/5 rounded-xl transition-all p-3.5 font-medium border border-transparent hover:border-line"
-        >
-          Hakkımda
-        </Link>
+        {pageLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="ed-label ed-hair block border-b py-4 text-lg text-ed-ink hover:text-ed-accent"
+          >
+            {link.name}
+          </Link>
+        ))}
       </div>
 
-      {/* Static Bottom Action Area */}
-      <div className="p-4 border-t border-line bg-canvas mt-auto">
-        <Link
-          href="/#analiz"
-          className="block w-full py-3.5 bg-brand text-white rounded-xl font-semibold text-center hover:bg-brand-dark shadow-lg active:scale-[0.98] transition-all"
-        >
-          Ücretsiz Analiz
+      <div className="px-4 py-4 sm:px-6">
+        <Link href="/#analiz" className="ed-btn w-full">
+          Ücretsiz analiz
         </Link>
       </div>
     </>
@@ -139,109 +107,43 @@ export default function Navigation() {
 
   return (
     <NavScrollWrapper mobileDrawer={mobileDrawerContent}>
-      {/* Logo */}
-      <Link href="/" className="flex items-center">
-        <Logo
-          className="h-10 w-auto object-contain mr-4"
-          textClassName="text-2xl font-bold tracking-tight text-[#392F67]"
-        />
+      <Link href="/" className="flex items-center" aria-label="Ekim Demirci ana sayfa">
+        <Logo className="h-9 w-auto object-contain" textClassName="ed-display text-[1.6rem] text-ed-ink" />
       </Link>
 
-      {/* Desktop Navigation */}
-      <div className="hidden lg:flex items-center space-x-3.5 xl:space-x-6 text-[13px] xl:text-sm">
-        {/* Mega Menu: Hizmetler */}
-        <NavDropdown
-          id="services-mega-dropdown"
-          label="Hizmetler"
-          widthClass="w-80"
-        >
-          <div className="p-2 space-y-1">
-            {servicesList.map((service) => (
-              <Link
-                key={service.name}
-                href={service.href}
-                className="group block p-2.5 rounded-lg hover:bg-ink/5 transition-colors duration-150"
-              >
-                <div className="text-sm font-medium text-ink group-hover:text-brand transition-colors">
-                  {service.name}
-                </div>
-                <div className="text-xs text-ink-muted group-hover:text-ink-soft transition-colors line-clamp-1">
-                  {service.desc}
-                </div>
-              </Link>
-            ))}
-          </div>
+      <div className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <NavDropdown id="services-mega-dropdown" label="Hizmetler" widthClass="w-80">
+          {servicesList.map((service) => (
+            <Link key={service.name} href={service.href} className="ed-hair group block border-b px-5 py-3 last:border-b-0 hover:bg-ed-paper-2">
+              <span className="ed-label block text-base text-ed-ink group-hover:text-ed-accent">{service.name}</span>
+              <span className="line-clamp-1 block text-sm text-ed-muted">{service.desc}</span>
+            </Link>
+          ))}
         </NavDropdown>
 
-        <NavDropdown id="sectors-mega-dropdown" label="Sektörler" widthClass="w-[520px]">
-          <div className="grid grid-cols-2 gap-1 p-2">
+        <NavDropdown id="sectors-mega-dropdown" label="Sektörler" widthClass="w-[560px]">
+          <div className="grid grid-cols-2">
             {sectorsList.map((sector) => (
-              <Link
-                key={sector.href}
-                href={sector.href}
-                className="group block rounded-lg p-2.5 transition-colors duration-150 hover:bg-ink/5"
-              >
-                <div className="text-sm font-medium text-ink transition-colors group-hover:text-brand">{sector.name}</div>
-                <div className="line-clamp-1 text-xs text-ink-muted">{sector.desc}</div>
+              <Link key={sector.href} href={sector.href} className="ed-hair group block border-b px-5 py-3 hover:bg-ed-paper-2">
+                <span className="ed-label block text-base text-ed-ink group-hover:text-ed-accent">{sector.name}</span>
+                <span className="line-clamp-1 block text-sm text-ed-muted">{sector.desc}</span>
               </Link>
             ))}
           </div>
         </NavDropdown>
 
-        <Link
-          href="/basari-hikayeleri"
-          className="font-medium text-ink-soft hover:text-ink transition-colors duration-200 relative group whitespace-nowrap"
-        >
-          Vaka Analizleri
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full" />
-        </Link>
+        {pageLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="ed-label whitespace-nowrap text-[15px] text-ed-ink-2 underline-offset-[6px] hover:text-ed-ink hover:underline"
+          >
+            {link.name}
+          </Link>
+        ))}
 
-        <Link
-          href="/seo-danismanlik-fiyatlari"
-          className="font-medium text-ink-soft hover:text-ink transition-colors duration-200 relative group whitespace-nowrap"
-        >
-          Fiyatlar
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full" />
-        </Link>
-
-        <Link
-          href="/seo-ajanslari"
-          className="font-medium text-ink-soft hover:text-ink transition-colors duration-200 relative group whitespace-nowrap"
-        >
-          SEO Ajansları
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full" />
-        </Link>
-
-        <Link
-          href="/blog"
-          className="font-medium text-ink-soft hover:text-ink transition-colors duration-200 relative group whitespace-nowrap"
-        >
-          Blog
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full" />
-        </Link>
-
-        <Link
-          href="/seo-sozlugu"
-          className="font-medium text-ink-soft hover:text-ink transition-colors duration-200 relative group whitespace-nowrap"
-        >
-          SEO Sözlüğü
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full" />
-        </Link>
-
-        <Link
-          href="/hakkimda"
-          className="font-medium text-ink-soft hover:text-ink transition-colors duration-200 relative group whitespace-nowrap"
-        >
-          Hakkımda
-          <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover:w-full" />
-        </Link>
-
-        {/* Tek CTA: "Ücretsiz Analiz" (#analiz) */}
-        <Link
-          href="/#analiz"
-          className="px-4 xl:px-5 py-2 xl:py-2.5 bg-brand text-white rounded-full font-semibold text-xs xl:text-sm hover:bg-brand-dark transition-all duration-300 hover:scale-105 shadow-[0_0_15px_rgba(139,92,246,0.4)] whitespace-nowrap"
-        >
-          Ücretsiz Analiz
+        <Link href="/#analiz" className="ed-btn !min-h-[40px] !px-4 text-[15px]">
+          Ücretsiz analiz
         </Link>
       </div>
     </NavScrollWrapper>
