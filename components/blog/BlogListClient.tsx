@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/lib/blog";
@@ -56,16 +55,12 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
       <section className="py-16 bg-canvas-alt">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, index) => {
+            {filteredPosts.map((post) => {
               const catSlug = post.category ? slugifyCategory(post.category) : null;
 
               return (
-                <motion.article
+                <article
                   key={post.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
                   className="glass-strong rounded-xl overflow-hidden hover:bg-ink/5 transition-all duration-300 group flex flex-col justify-between"
                 >
                   <div>
@@ -123,7 +118,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
-                </motion.article>
+                </article>
               );
             })}
           </div>
