@@ -161,10 +161,9 @@ export default function BlogPostContent({ post, processedHtml, headings }: BlogP
                       TL;DR: Kısaca
                     </div>
 
-                    {/* Kısa cevap (excerpt) */}
+                    {/* Özet (excerpt). "Kısa cevap" etiketi yazı içinde yalnızca bir kez, ana tanımın altında kullanılır */}
                     {post.excerpt && (
                       <p className="mb-4 rounded-xl bg-brand-light/60 px-4 py-3 text-sm leading-relaxed text-ink md:text-base">
-                        {(post as any).tldr ? <span className="mr-1.5 font-bold text-brand">Kısa cevap:</span> : null}
                         {decodeHtmlEntities(post.excerpt)}
                       </p>
                     )}
