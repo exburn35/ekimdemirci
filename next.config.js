@@ -92,6 +92,11 @@ const nextConfig = {
         destination: '/seo-ajanslari',
         permanent: true,
       },
+      {
+        source: '/blog/turkiyenin-en-iyi-geo-ajansi',
+        destination: '/blog/turkiyenin-en-iyi-geo-ajanslari',
+        permanent: true,
+      },
     ];
 
     const blogSlugs = [
