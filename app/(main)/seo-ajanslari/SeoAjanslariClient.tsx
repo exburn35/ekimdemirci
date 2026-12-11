@@ -656,7 +656,7 @@ export default function SeoAjanslariClient({ agencyData, faqs }: SeoAjanslariCli
           {/* Section Header */}
           <div className="mb-10 text-center">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-ink mb-4 tracking-tight">
-              Türkiye&apos;deki SEO Ajansları
+              İllere Göre SEO Ajansları Listesi
             </h2>
             <p className="text-ink-soft leading-relaxed">
               Dizinde 18 ilden 138 SEO ajansı yer alıyor: İstanbul&apos;da 76, Ankara&apos;da 13, İzmir&apos;de 8 ve diğer 15 ilde 41 ajans. Listede sıralama yoktur; ajanslar önce şehre, sonra alfabetik sıraya göre dizilmiştir. Her ajansın web sitesi açılarak SEO hizmeti verdiği kontrol edilmiştir. Fiyat, ekip ve kuruluş bilgilerini ajansların kendi web sitelerinden derledim; kaynağını her kartta &quot;Tüm detaylar&quot; altında görebilirsiniz. Bilgi bulamadığım alanlara tahmin yazmadım, &quot;Belirtilmemiş&quot; olarak bıraktım.
