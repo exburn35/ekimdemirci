@@ -659,7 +659,7 @@ export default function SeoAjanslariClient({ agencyData, faqs }: SeoAjanslariCli
               Türkiye&apos;deki SEO Ajansları
             </h2>
             <p className="text-ink-soft leading-relaxed">
-              Dizinde 18 ilden 136 SEO ajansı yer alıyor: İstanbul&apos;da 76, Ankara&apos;da 12, İzmir&apos;de 8 ve diğer 15 ilde 40 ajans. Listede sıralama yoktur; ajanslar önce şehre, sonra alfabetik sıraya göre dizilmiştir. Her ajansın web sitesi açılarak SEO hizmeti verdiği kontrol edilmiştir. Fiyat, ekip ve kuruluş bilgilerini ajansların kendi web sitelerinden derledim; kaynağını her kartta &quot;Tüm detaylar&quot; altında görebilirsiniz. Bilgi bulamadığım alanlara tahmin yazmadım, &quot;Belirtilmemiş&quot; olarak bıraktım.
+              Dizinde 18 ilden 138 SEO ajansı yer alıyor: İstanbul&apos;da 76, Ankara&apos;da 13, İzmir&apos;de 8 ve diğer 15 ilde 41 ajans. Listede sıralama yoktur; ajanslar önce şehre, sonra alfabetik sıraya göre dizilmiştir. Her ajansın web sitesi açılarak SEO hizmeti verdiği kontrol edilmiştir. Fiyat, ekip ve kuruluş bilgilerini ajansların kendi web sitelerinden derledim; kaynağını her kartta &quot;Tüm detaylar&quot; altında görebilirsiniz. Bilgi bulamadığım alanlara tahmin yazmadım, &quot;Belirtilmemiş&quot; olarak bıraktım.
             </p>
           </div>
 
@@ -797,7 +797,7 @@ export default function SeoAjanslariClient({ agencyData, faqs }: SeoAjanslariCli
           </div>
 
           {/* Cards Display */}
-          {/* Note: Server-rendered requirement: All 136 cards are rendered directly in the markup. Visibility is toggled via CSS based on client state! */}
+          {/* Note: Server-rendered requirement: All 138 cards are rendered directly in the markup. Visibility is toggled via CSS based on client state! */}
           {isGroupedView ? (
             /* Grouped by City when "all" is selected and no search */
             <div className="space-y-14">

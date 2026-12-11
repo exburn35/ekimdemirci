@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-16",
-  "count": 136,
+  "updatedAt": "2026-12-11",
+  "count": 138,
   "agencies": [
     {
       "slug": "adsera",
@@ -2299,6 +2299,38 @@
         "E-ticaret",
         "Grafik tasarım",
         "Video prodüksiyon"
+      ]
+    },
+    {
+      "slug": "lobiweb",
+      "name": "LobiWeb",
+      "website": "https://lobiweb.com",
+      "city": "Ankara",
+      "description": "Ankara Çankaya'da faaliyet gösteren dijital ajans ve yazılım çözümleri firması; kurumsal web sitesi, e-ticaret kurulumu (İkas, WooCommerce, Shopify) ve Trendyol, Hepsiburada, Amazon gibi pazaryerlerinin yönetimini yapıyor. Teknik SEO, site içi SEO, anahtar kelime analizi, içerik optimizasyonu ve yerel SEO ile Google, Meta ve TikTok reklam yönetimi de sunuyor.",
+      "nofollow": true,
+      "services": [
+        "SEO",
+        "Yerel SEO",
+        "Web tasarım",
+        "E-ticaret",
+        "Pazaryeri yönetimi",
+        "Google ve Meta reklamları"
+      ]
+    },
+    {
+      "slug": "animodes-dijital-reklam-hizmetleri",
+      "name": "Animodes Dijital Reklam Hizmetleri",
+      "website": "https://www.animodes.com",
+      "city": "Adana",
+      "description": "Adana Çukurova'da ofisi bulunan dijital reklam ajansı; teknik SEO, site içi SEO, SEO danışmanlığı ve Google Haritalar SEO hizmetleri veriyor. Web tasarım, web yazılım, e-ticaret, Google, Yandex ve Apple harita kayıtları ile Google Ads ve sosyal medya reklam yönetimi de hizmetleri arasında.",
+      "nofollow": true,
+      "services": [
+        "SEO",
+        "Google Haritalar SEO",
+        "Web tasarım",
+        "E-ticaret",
+        "Google Ads",
+        "Sosyal medya reklamları"
       ]
     }
   ]
